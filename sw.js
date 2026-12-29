@@ -10,10 +10,11 @@ self.addEventListener('install', function(e) {
   self.skipWaiting();
 });
 
+// Wis alleen eigen oude caches: andere apps delen dit adres.
 self.addEventListener('activate', function(e) {
   e.waitUntil(
     caches.keys().then(function(keys) {
-      return Promise.all(keys.filter(function(k){ return k !== CACHE; }).map(function(k){ return caches.delete(k); }));
+      return Promise.all(keys.filter(function(k){ return k.startsWith('rome2026-') && k !== CACHE; }).map(function(k){ return caches.delete(k); }));
     })
   );
   self.clients.claim();
